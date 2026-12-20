@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e0d3a" />
+  <meta name="description" content="Our Love Story — From 7th class to 2026. An 8½-year romantic interactive journey by Kiran." />
+  <title>Our Love Story 💜 | Kiran &amp; My Everything</title>
+
+  <!-- Elegant typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#app-main">Skip to content</a>
+
+  <!-- Ambient Royal Purple Atmospheric Layers -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmo-orb atmo-orb--primary"></div>
+    <div class="atmo-orb atmo-orb--lavender"></div>
+    <div class="atmo-orb atmo-orb--blush"></div>
+    <div class="atmo-orb atmo-orb--gold" id="nanna-gold-glow"></div>
+    <div class="atmo-vignette"></div>
+  </div>
+
+  <!-- Interactive Ambient Particles & Heart Celebrations -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Minimal Romantic Chrome -->
+  <header class="app-chrome" id="app-chrome">
+    <div class="chrome-left">
+      <button
+        type="button"
+        class="chrome-btn"
+        id="btn-global-back"
+        aria-label="Go to previous scene"
+        title="Previous Scene"
+        hidden
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="scene-progress" id="scene-progress" aria-label="Story progress" hidden>
+      <ol class="progress-dots" id="progress-dots"></ol>
+      <span class="progress-label" id="progress-label" aria-live="polite"></span>
+    </nav>
+
+    <div class="chrome-right">
+      <button
+        type="button"
+        class="chrome-btn chrome-btn--audio"
+        id="btn-mini-audio"
+        aria-label="Pause background music"
+        title="Music"
+        hidden
+      >
+        <svg class="icon-eq" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 10v4" />
+          <path d="M10 6v12" />
+          <path d="M14 9v6" />
+          <path d="M18 7v10" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="chrome-btn"
+        id="btn-motion-toggle"
+        aria-label="Pause animations"
+        title="Pause or resume animations"
+      >
+        <svg class="icon-motion-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+        </svg>
+        <svg class="icon-motion-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="chrome-btn"
+        id="btn-open-customize"
+        aria-label="Customize photos, captions and settings"
+        title="Customize"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Single-Page 8-Scene Stage -->
+  <main id="app-main" class="app-main" tabindex="-1">
+
+    <!-- =========================================================
+         SCENE 01: PASSWORD ENTRANCE
+         ========================================================= -->
+    <section
+      id="scene-1"
+      class="scene scene--password is-active"
+      data-scene="1"
+      aria-labelledby="scene1-title"
+    >
+      <div class="scene-inner scene-inner--centered">
+        <!-- 3D Teddy Bear Stage with Revolving Hearts -->
+        <div class="teddy-stage" id="teddy-stage" data-parallax-card>
+          <div class="teddy-halo" aria-hidden="true"></div>
+
+          <!-- 3D Orbiting Hearts Ring -->
+          <div class="heart-orbit" aria-hidden="true">
+            <span class="orbit-heart orbit-heart--1">💜</span>
+            <span class="orbit-heart orbit-heart--2">❤</span>
+            <span class="orbit-heart orbit-heart--3">💗</span>
+            <span class="orbit-heart orbit-heart--4">💜</span>
+            <span class="orbit-heart orbit-heart--5">✨</span>
+          </div>
+
+          <div class="teddy-figure-wrap">
+            <img
+              src="assets/images/teddy-hug.jpg"
+              alt="Two cute 3D plush teddy bears, one brown and one white, hugging each other affectionately"
+              class="teddy-img"
+              width="1200"
+              height="900"
+              decoding="async"
+            />
+          </div>
+          <div class="stage-ground-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="password-panel">
+          <h1 id="scene1-title" class="display-title display-title--password">
+            Enter Our Password <span aria-hidden="true">❤️</span>
+          </h1>
+          <p class="scene-subtitle scene-subtitle--soft">
+            A quiet little world made just for the two of us
+          </p>
+
+          <form id="password-form" class="password-form" novalidate>
+            <div class="password-field-wrap">
+              <label for="password-input" class="visually-hidden">Our secret password</label>
+              <input
+                type="password"
+                id="password-input"
+                name="password"
+                class="password-input"
+                placeholder="Type our secret word..."
+                autocomplete="current-password"
+                enterkeyhint="go"
+                aria-describedby="password-feedback"
+              />
+              <button
+                type="button"
+                class="password-reveal-btn"
+                id="btn-toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="m1 1 22 22" />
+                </svg>
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--glow" id="btn-enter-password">
+              <span>Enter Password</span>
+            </button>
+
+            <p id="password-hint" class="password-hint"></p>
+            <p id="password-feedback" class="password-feedback" role="alert" aria-live="polite"></p>
+          </form>
+
+          <!-- Shown only while APP_CONFIG.secretPassword is empty (not yet supplied by Kiran) -->
+          <div id="password-setup-note" class="setup-note" hidden>
+            <p class="setup-note__text">
+              Password isn’t set yet. Add your secret word in <code>script.js</code> under <code>APP_CONFIG.secretPassword</code>.
+            </p>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-preview-enter">
+              Preview Our Story →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 02: WELCOME SCREEN
+         ========================================================= -->
+    <section
+      id="scene-2"
+      class="scene scene--welcome"
+      data-scene="2"
+      aria-labelledby="scene2-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--centered">
+        <div class="welcome-sanctuary" data-parallax-card>
+          <div class="welcome-bloom" aria-hidden="true"></div>
+          <div class="welcome-floating-emblems" aria-hidden="true">
+            <span class="float-emblem float-emblem--1">💜</span>
+            <span class="float-emblem float-emblem--2">✨</span>
+            <span class="float-emblem float-emblem--3">💗</span>
+          </div>
+
+          <p class="eyebrow-pill">7th Class → 2026 &nbsp;·&nbsp; 8½ Years</p>
+
+          <h1 id="scene2-title" class="display-title display-title--welcome reveal-item">
+            Hey My Everything...... <span class="emoji-soft">🥺💜🫅</span>
+          </h1>
+
+          <p class="welcome-copy reveal-item">
+            I made something special for someone who became the most beautiful part of my life.
+          </p>
+
+          <div class="welcome-action reveal-item">
+            <button type="button" class="btn btn--primary btn--xl btn--glow" id="btn-welcome-come">
+              <span>Come 🫴</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 03: OUR BEAUTIFUL JOURNEY (3D MEMORY BOOK)
+         ========================================================= -->
+    <section
+      id="scene-3"
+      class="scene scene--journey"
+      data-scene="3"
+      aria-labelledby="scene3-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--book">
+        <header class="scene-header">
+          <p class="eyebrow-pill">Scene 03 · Our Memory Book</p>
+          <h1 id="scene3-title" class="display-title display-title--section">
+            Our Beautiful Journey <span aria-hidden="true">📖</span>
+          </h1>
+        </header>
+
+        <div class="book-stage" id="book-stage">
+          <div class="book-3d" id="book-3d">
+            <!-- Decorative Book Thickness / Stack Back -->
+            <div class="book-cover-edge book-cover-edge--left" aria-hidden="true"></div>
+            <div class="book-cover-edge book-cover-edge--right" aria-hidden="true"></div>
+            <div class="book-spine" aria-hidden="true"></div>
+
+            <!-- Left Spread Page (Chapter Cover Plate) -->
+            <div class="book-page book-page--left" id="book-page-left">
+              <div class="book-page-inner book-page-inner--plate">
+                <div class="chapter-ornament" aria-hidden="true">
+                  <span class="ornament-line"></span>
+                  <span class="ornament-heart">💜</span>
+                  <span class="ornament-line"></span>
+                </div>
+                <p class="chapter-kicker" id="book-chapter-kicker">Chapter 01 of 05</p>
+                <h2 class="chapter-title" id="book-chapter-title">Where It Began</h2>
+                <p class="chapter-era" id="book-chapter-era">7th Class · School Days</p>
+
+                <!-- Mini chapter indicator -->
+                <div class="chapter-dots" id="chapter-dots" role="tablist" aria-label="Story chapters"></div>
+
+                <p class="chapter-signature" aria-hidden="true">~ With all my heart, Kiran</p>
+              </div>
+            </div>
+
+            <!-- Right Spread Page (Illuminated Reading Page with 3D Turn) -->
+            <div class="book-page book-page--right" id="book-page-right">
+              <div class="book-leaf-flip" id="book-leaf-flip" aria-hidden="true"></div>
+              <article class="book-page-inner book-page-inner--text" id="book-text-scroll" aria-live="polite">
+                <div class="chapter-mobile-header">
+                  <p class="chapter-kicker" id="book-chapter-kicker-mobile">Chapter 01 of 05</p>
+                  <h2 class="chapter-title chapter-title--mobile" id="book-chapter-title-mobile">Where It Began</h2>
+                </div>
+                <div class="chapter-body" id="book-chapter-body"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <nav class="chapter-controls" aria-label="Book chapter navigation">
+          <button type="button" class="btn btn--secondary" id="btn-prev-chapter">
+            Previous Chapter
+          </button>
+          <button type="button" class="btn btn--primary btn--glow" id="btn-next-chapter">
+            Next Chapter ❤️
+          </button>
+          <button type="button" class="btn btn--primary btn--glow" id="btn-journey-continue" hidden>
+            Continue Our Story 💜
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 04: OUR ALBUM (CURATED POLAROID EXHIBITION)
+         ========================================================= -->
+    <section
+      id="scene-4"
+      class="scene scene--album"
+      data-scene="4"
+      aria-labelledby="scene4-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--wide">
+        <header class="scene-header">
+          <p class="eyebrow-pill">Scene 04 · Curated Exhibition</p>
+          <h1 id="scene4-title" class="display-title display-title--section">
+            Our Album <span aria-hidden="true">📸</span>
+          </h1>
+          <p class="scene-subtitle">
+            Tap any memory to open it closely. Your personal photographs can be added in <code>assets/photos/</code> or previewed from Customize.
+          </p>
+        </header>
+
+        <div class="polaroid-gallery" id="polaroid-gallery" role="list" aria-label="Couple photo memories">
+          <!-- Rendered dynamically by script.js from APP_CONFIG.albumPhotos -->
+        </div>
+
+        <div class="scene-footer-action">
+          <button type="button" class="btn btn--primary btn--lg btn--glow" id="btn-album-continue">
+            Continue ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 05: OUR SONGS (3D MUSIC CARDS & PLAYER)
+         ========================================================= -->
+    <section
+      id="scene-5"
+      class="scene scene--songs"
+      data-scene="5"
+      aria-labelledby="scene5-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--wide">
+        <header class="scene-header">
+          <p class="eyebrow-pill">Scene 05 · Our Soundtrack</p>
+          <h1 id="scene5-title" class="display-title display-title--section">
+            Our Songs <span aria-hidden="true">🎵</span>
+          </h1>
+          <p class="scene-subtitle">
+            Three songs that feel like us. Tap a card to open our memory and start the music.
+          </p>
+        </header>
+
+        <div class="songs-grid" id="songs-grid" role="list" aria-label="Our songs collection">
+          <!-- Rendered dynamically by script.js from APP_CONFIG.songs -->
+        </div>
+
+        <!-- Expanded Music Player Console (appears when a song is selected) -->
+        <div class="music-player-panel" id="music-player-panel" aria-label="Music player" hidden>
+          <div class="player-media">
+            <div class="player-photo-frame" id="player-photo-frame"></div>
+            <div class="player-meta">
+              <p class="player-eyebrow" id="player-lyric-cue"></p>
+              <h2 class="player-title" id="player-title">Select a song</h2>
+              <p class="player-artist" id="player-artist"></p>
+              <p class="player-status" id="player-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="player-controls-wrap">
+            <div class="player-progress-row">
+              <span class="player-time" id="player-current-time">0:00</span>
+              <input
+                type="range"
+                id="player-seek"
+                class="player-range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Seek audio position"
+              />
+              <span class="player-time" id="player-duration">0:00</span>
+            </div>
+
+            <div class="player-buttons-row">
+              <div class="player-transport">
+                <button type="button" class="player-icon-btn" id="btn-song-prev" aria-label="Previous song">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+                  </svg>
+                </button>
+                <button type="button" class="player-play-btn" id="btn-song-toggle" aria-label="Play song">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" hidden>
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                  </svg>
+                </button>
+                <button type="button" class="player-icon-btn" id="btn-song-next" aria-label="Next song">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="player-volume">
+                <button type="button" class="player-icon-btn player-icon-btn--sm" id="btn-song-mute" aria-label="Mute audio">
+                  <svg class="icon-vol-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg class="icon-vol-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </button>
+                <input
+                  type="range"
+                  id="player-volume"
+                  class="player-range player-range--vol"
+                  min="0"
+                  max="1"
+                  step="0.02"
+                  value="0.85"
+                  aria-label="Volume control"
+                />
+              </div>
+            </div>
+          </div>
+
+          <audio id="story-audio" preload="metadata"></audio>
+        </div>
+
+        <div class="scene-footer-action">
+          <button type="button" class="btn btn--primary btn--lg btn--glow" id="btn-songs-continue">
+            Continue My Love ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 06: FIRST PROPOSAL
+         ========================================================= -->
+    <section
+      id="scene-6"
+      class="scene scene--proposal"
+      data-scene="6"
+      aria-labelledby="scene6-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--split">
+        <div class="proposal-visual-stage" id="proposal1-stage" data-parallax-card>
+          <div class="proposal-glow-backdrop" aria-hidden="true"></div>
+          <div class="proposal-frame">
+            <img
+              src="assets/images/proposal-kneeling.jpg"
+              alt="A young man kneeling with an open engagement ring box proposing to a young woman in a soft lavender purple setting"
+              class="proposal-img"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="ring-sparkle" id="proposal1-sparkle" aria-hidden="true">
+              <span class="sparkle-star sparkle-star--1"></span>
+              <span class="sparkle-star sparkle-star--2"></span>
+              <span class="sparkle-star sparkle-star--3"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proposal-content">
+          <p class="eyebrow-pill">Scene 06 · First Proposal</p>
+          <div class="proposal-lines">
+            <p class="proposal-line">After 8½ beautiful years...</p>
+            <p class="proposal-line">Through every smile, every fight, every memory and every dream...</p>
+            <p class="proposal-line proposal-line--accent">I still choose you.</p>
+            <p class="proposal-line">So, my love...</p>
+          </div>
+          <h1 id="scene6-title" class="display-title display-title--proposal">
+            Will you be mine? <span aria-hidden="true">💍</span>
+          </h1>
+          <p class="proposal-subline">Not just today, but forever? ❤️</p>
+
+          <div class="proposal-actions" id="proposal1-actions">
+            <button type="button" class="btn btn--primary btn--lg btn--glow" id="btn-proposal1-yes">
+              Yes (I do) ❤️
+            </button>
+            <button type="button" class="btn btn--secondary btn--lg" id="btn-proposal1-no">
+              No (Just kidding) 🥺
+            </button>
+          </div>
+
+          <div class="proposal-response" id="proposal1-response" role="status" aria-live="polite" hidden></div>
+
+          <div class="proposal-continue-wrap" id="proposal1-continue-wrap" hidden>
+            <button type="button" class="btn btn--primary btn--lg btn--glow" id="btn-proposal1-continue">
+              Continue ❤️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 07: NANNA'S CONVERSATION (PEACEFUL TRIBUTE)
+         ========================================================= -->
+    <section
+      id="scene-7"
+      class="scene scene--nanna"
+      data-scene="7"
+      aria-labelledby="scene7-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--nanna">
+        <header class="scene-header scene-header--compact">
+          <p class="eyebrow-pill eyebrow-pill--warm">Scene 07 · A Loving Tribute</p>
+          <h1 id="scene7-title" class="display-title display-title--section">
+            Nanna’s Conversation <span aria-hidden="true">🥺</span>
+          </h1>
+          <p class="tribute-note">
+            An imagined loving conversation, held softly in memory of Nanna.
+          </p>
+        </header>
+
+        <div class="nanna-layout">
+          <div class="nanna-visual-stage" data-parallax-card>
+            <div class="nanna-golden-aura" aria-hidden="true"></div>
+            <div class="nanna-frame">
+              <img
+                src="assets/images/nanna-tribute.jpg"
+                alt="A peaceful, respectful glowing silhouette of a loving father figure standing amidst soft golden light and lavender clouds"
+                class="nanna-img"
+                width="1376"
+                height="768"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="nanna-dialogue-card" id="nanna-dialogue-card">
+            <div class="nanna-card-top">
+              <div class="nanna-speaker">
+                <span class="nanna-avatar" aria-hidden="true">🕊️</span>
+                <div>
+                  <span class="nanna-name">Nanna</span>
+                  <span class="nanna-step-label" id="nanna-step-label">Greeting</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="nanna-back-msg-btn"
+                id="btn-nanna-prev-msg"
+                aria-label="Previous message"
+                hidden
+              >
+                ← Back
+              </button>
+            </div>
+
+            <div class="nanna-message-box" id="nanna-message-box" title="Tap to reveal full message">
+              <p class="nanna-dialogue-text" id="nanna-dialogue-text" aria-live="polite"></p>
+              <span class="typing-caret" id="nanna-caret" aria-hidden="true"></span>
+            </div>
+
+            <div class="nanna-buttons" id="nanna-buttons">
+              <!-- Populated dynamically per exact dialogue stage -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 08: FINAL PROPOSAL, PROMISE & FOREVER
+         ========================================================= -->
+    <section
+      id="scene-8"
+      class="scene scene--final"
+      data-scene="8"
+      aria-labelledby="scene8-title"
+      hidden
+    >
+      <div class="scene-inner scene-inner--final">
+        <!-- Persistent 3D Visual Stage (swaps seamlessly from proposal to holding hands) -->
+        <div class="final-visual-stage" id="final-visual-stage" data-parallax-card>
+          <div class="proposal-glow-backdrop proposal-glow-backdrop--final" id="final-glow" aria-hidden="true"></div>
+          <div class="final-image-stack">
+            <img
+              src="assets/images/proposal-kneeling.jpg"
+              alt="A young man kneeling with a ring proposing to his love in a soft purple lavender scene"
+              class="final-img final-img--proposal is-visible"
+              id="final-img-proposal"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <img
+              src="assets/images/couple-holding-hands.jpg"
+              alt="The couple standing warmly together holding hands under soft glowing lavender-purple lighting"
+              class="final-img final-img--together"
+              id="final-img-together"
+              width="1376"
+              height="768"
+              decoding="async"
+            />
+            <div class="ring-sparkle ring-sparkle--final" id="final-sparkle" aria-hidden="true">
+              <span class="sparkle-star sparkle-star--1"></span>
+              <span class="sparkle-star sparkle-star--2"></span>
+              <span class="sparkle-star sparkle-star--3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 8A: Final Marriage Proposal -->
+        <div class="final-substage is-active" id="final-stage-proposal">
+          <p class="eyebrow-pill">Scene 08 · Forever Begins</p>
+          <p class="proposal-line proposal-line--accent">My Everything... 🥺💜</p>
+          <h1 id="scene8-title" class="display-title display-title--proposal">
+            Will You Marry Me? <span aria-hidden="true">💍</span>
+          </h1>
+          <p class="proposal-subline">
+            Will you hold my hand and walk with me through every chapter of life?
+          </p>
+          <div class="proposal-actions">
+            <button type="button" class="btn btn--primary btn--xl btn--glow" id="btn-final-yes">
+              Yes, Sure! ❤️
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 8B: My Promise To You -->
+        <div class="final-substage" id="final-stage-promise" hidden>
+          <article class="promise-card">
+            <p class="eyebrow-pill">My Vow</p>
+            <h2 class="display-title display-title--promise">
+              My Promise To You, My Love <span aria-hidden="true">❤️</span>
+            </h2>
+            <div class="promise-body" id="promise-body">
+              <p>I promise you something today...</p>
+              <p>I will never leave your hand when life becomes difficult.</p>
+              <p>I don’t promise that every day will be perfect. We may have disagreements, misunderstandings and difficult situations. But I promise that I’ll always try to understand you, listen to you and work things out with you.</p>
+              <p>I promise not to let my ego become bigger than our love.</p>
+              <p>When you feel weak, I’ll try to be your strength. When you feel low, I’ll try to bring back your smile. When you feel alone, I’ll remind you that you have someone who genuinely cares about you.</p>
+              <p>I promise to respect your feelings, your dreams, your happiness and your individuality.</p>
+              <p>I don’t want to be someone who is there only during your happiest moments. I want to stand beside you during the difficult ones too.</p>
+              <p>I want to celebrate your achievements, support your dreams, laugh with you over silly things and create countless beautiful memories together.</p>
+              <p class="promise-highlight">And most importantly...</p>
+              <p class="promise-highlight">I promise to keep choosing you, not just with words, but through my actions, every single day.</p>
+              <p>No matter how much life changes, I want us to keep growing, learning and understanding each other.</p>
+              <p>You are not just a chapter in my life.</p>
+              <p>You are the person with whom I wish to write all my coming chapters.</p>
+              <p class="promise-signoff">Forever yours... ❤️</p>
+            </div>
+
+            <div class="promise-final-ask">
+              <p class="final-ask-lead">One last thing... 🥺</p>
+              <p class="final-ask-question">Will you hold my hand forever? ❤️</p>
+              <button type="button" class="btn btn--primary btn--xl btn--glow" id="btn-forever-always">
+                Forever &amp; Always ❤️
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Stage 8C: Forever Celebration -->
+        <div class="final-substage" id="final-stage-forever" hidden>
+          <div class="forever-message-card">
+            <p class="eyebrow-pill">7th Class → 2026 → Forever</p>
+            <h2 class="display-title display-title--forever">
+              Our story doesn’t end here.<br />
+              Our forever starts here. <span aria-hidden="true">❤️</span>
+            </h2>
+            <p class="forever-subcopy">
+              8½ years of school days, laughter, forgiveness, and choosing each other — and every chapter ahead, hand in hand. 💜
+            </p>
+            <div class="forever-actions">
+              <button type="button" class="btn btn--secondary" id="btn-replay-story">
+                Revisit Our Story
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       NATIVE LIGHTBOX DIALOG (SCENE 04 POLAROID VIEWER)
+       ========================================================= -->
+  <dialog id="lightbox-dialog" class="romantic-dialog lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-surface">
+      <button type="button" class="dialog-close-btn" id="btn-lightbox-close" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <div class="lightbox-polaroid">
+        <div class="lightbox-photo-frame" id="lightbox-photo-frame"></div>
+        <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+        <p class="lightbox-meta" id="lightbox-meta"></p>
+
+        <div class="lightbox-edit-row" id="lightbox-edit-row" hidden>
+          <label for="lightbox-caption-input" class="visually-hidden">Edit memory caption</label>
+          <input type="text" id="lightbox-caption-input" class="dialog-input" maxlength="90" />
+          <button type="button" class="btn btn--primary btn--sm" id="btn-lightbox-save-caption">Save</button>
+        </div>
+      </div>
+
+      <div class="lightbox-actions">
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-lightbox-prev">
+          ← Previous
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-lightbox-edit">
+          Edit Caption
+        </button>
+        <button type="button" class="btn btn--secondary btn--sm" id="btn-lightbox-back">
+          Back to Album
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-lightbox-next">
+          Next Memory →
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       NATIVE CUSTOMIZE DIALOG (PERSONAL ASSETS & SETTINGS)
+       ========================================================= -->
+  <dialog id="customize-dialog" class="romantic-dialog customize-dialog" closedby="any" aria-labelledby="customize-title">
+    <div class="customize-surface">
+      <div class="customize-header">
+        <h1 id="customize-title" class="customize-title">Personalize Our Story 💜</h1>
+        <button type="button" class="dialog-close-btn" id="btn-customize-close" aria-label="Close customize panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="customize-body">
+        <div class="customize-section">
+          <h2 class="customize-heading">Album Photos (Scene 04)</h2>
+          <p class="customize-hint">
+            For permanent hosting, place your photos in <code>assets/photos/</code> as <code>album-1.jpg</code> … <code>album-6.jpg</code>. Edit captions here:
+          </p>
+          <div id="customize-album-list" class="customize-list"></div>
+        </div>
+
+        <div class="customize-section">
+          <h2 class="customize-heading">Song Photos &amp; Audio (Scene 05)</h2>
+          <p class="customize-hint">
+            Place authorized audio files in <code>assets/music/</code> and configure exact lyric start timestamps inside <code>APP_CONFIG.songs</code> in <code>script.js</code>.
+          </p>
+          <div id="customize-song-list" class="customize-list"></div>
+        </div>
+
+        <div class="customize-section">
+          <h2 class="customize-heading">Motion &amp; Accessibility</h2>
+          <label class="customize-toggle-row">
+            <input type="checkbox" id="chk-reduce-motion" />
+            <span>Use gentler reduced motion animations</span>
+          </label>
+        </div>
+
+        <div class="customize-section customize-section--note">
+          <h2 class="customize-heading">Quick Jump (Review)</h2>
+          <div class="customize-jump-grid" id="customize-jump-grid"></div>
+        </div>
+      </div>
+
+      <div class="customize-footer">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-captions">
+          Reset Default Captions
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-customize-done">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
